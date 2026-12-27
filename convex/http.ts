@@ -4,26 +4,14 @@ import { internal } from './_generated/api'
 import { env, httpAction } from './_generated/server'
 import { resend } from './paymentEmails'
 
-import type {
-  ArgsAndOptions,
-  FunctionReference,
-  FunctionReturnType,
-  TransactionLimits,
-} from 'convex/server'
+import type { GenericDataModel, GenericMutationCtx } from 'convex/server'
 
 const http = httpRouter()
 
-type ResendWebhookMutationCtx = {
-  runMutation: <
-    TMutation extends FunctionReference<'mutation', 'public' | 'internal'>,
-  >(
-    mutation: TMutation,
-    ...args: ArgsAndOptions<
-      TMutation,
-      { transactionLimits?: TransactionLimits }
-    >
-  ) => Promise<FunctionReturnType<TMutation>>
-}
+type ResendWebhookMutationCtx = Pick<
+  GenericMutationCtx<GenericDataModel>,
+  'runMutation'
+>
 
 // Endpoint handling the Clerk webhook callbacks (e.g. for user creation).
 // Validates Svix signatures and delegates processing to `clerk.verifyAndProcessWebhook`.
